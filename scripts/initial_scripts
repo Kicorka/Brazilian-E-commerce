@@ -1,0 +1,11 @@
+USE MASTER;
+
+CREATE DATABASE BrazilianECommerce;
+
+USE BrazilianECommerce;
+
+CREATE SCHEMA Bronze;
+GO 
+CREATE SCHEMA Silver;
+GO 
+CREATE SCHEMA Gold;
