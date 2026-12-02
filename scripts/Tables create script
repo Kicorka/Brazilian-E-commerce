@@ -53,7 +53,7 @@ IF OBJECT_ID ('bronze.olist_order_reviews') IS NOT NULL
 		review_score INT,
 		review_comment_title NVARCHAR(50),
 		review_comment_message NVARCHAR(50),
-		review_creation_date TIMESTAMP,
+		review_creation_date DATETIME,
 		review_answer_timestamp TIMESTAMP
 );
 
