@@ -1,3 +1,8 @@
+/*
+This code creates or overwrites tables.
+Be careful when using it.
+*/
+
 IF OBJECT_ID ('olist_customers') IS NOT NULL
 	DROP TABLE olist_customers;
 CREATE TABLE olist_customers (
@@ -65,3 +70,32 @@ IF OBJECT_ID ('olist_orders') IS NOT NULL
 		order_estimated_delivery_date TIMESTAMP
 );
 
+IF OBJECT_ID ('olist_products') IS NOT NULL
+	DROP TABLE olist_products;
+	CREATE TABLE olist_products (
+		product_id	NVARCHAR(50),
+		product_category_name NVARCHAR(50),
+		product_name_lenght INT,
+		product_description_lenght INT,
+		product_photos_qty INT,
+		product_weight_g DECIMAL(10, 2),
+		product_length_cm DECIMAL(10, 2),
+		product_height_cm DECIMAL(10, 2),
+		product_width_cm DECIMAL(10, 2)
+);
+
+IF OBJECT_ID ('olist_sellers') IS NOT NULL
+	DROP TABLE olist_sellers;
+	CREATE TABLE olist_sellers (
+		seller_id	NVARCHAR(50),
+		seller_zip_code_prefix INT,
+		seller_city NVARCHAR(50),
+		seller_state NVARCHAR(50)
+);
+
+IF OBJECT_ID ('product_category_name_translation') IS NOT NULL
+	DROP TABLE product_category_name_translation;
+	CREATE TABLE product_category_name_translation (
+		product_category_name	NVARCHAR(50),
+		product_category_name_english NVARCHAR(50)
+);
