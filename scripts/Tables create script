@@ -3,9 +3,9 @@ This code creates or overwrites tables.
 Be careful when using it.
 */
 
-IF OBJECT_ID ('olist_customers') IS NOT NULL
-	DROP TABLE olist_customers;
-CREATE TABLE olist_customers (
+IF OBJECT_ID ('bronze.olist_customers') IS NOT NULL
+	DROP TABLE bronze.olist_customers;
+CREATE TABLE bronze.olist_customers (
 	customer_id	NVARCHAR(50),
 	customer_unique_id NVARCHAR(50),
 	customer_zip_code_prefix INT,
@@ -13,9 +13,9 @@ CREATE TABLE olist_customers (
 	customer_state NVARCHAR(50)
 );
 
-IF OBJECT_ID ('olist_geolocation') IS NOT NULL
-	DROP TABLE olist_geolocation;
-CREATE TABLE olist_geolocation (
+IF OBJECT_ID ('bronze.olist_geolocation') IS NOT NULL
+	DROP TABLE bronze.olist_geolocation;
+CREATE TABLE bronze.olist_geolocation (
 	geolocation_zip_code_prefix	NVARCHAR(50),
 	geolocation_lat INT,
 	geolocation_lng INT,
@@ -23,9 +23,9 @@ CREATE TABLE olist_geolocation (
 	geolocation_state NVARCHAR(50)
 );
 
-IF OBJECT_ID ('olist_order_items') IS NOT NULL
-	DROP TABLE olist_order_items;
-	CREATE TABLE olist_order_items (
+IF OBJECT_ID ('bronze.olist_order_items') IS NOT NULL
+	DROP TABLE bronze.olist_order_items;
+	CREATE TABLE bronze.olist_order_items (
 		order_id	NVARCHAR(50),
 		order_item_id INT,
 		product_id NVARCHAR(50),
@@ -35,9 +35,9 @@ IF OBJECT_ID ('olist_order_items') IS NOT NULL
 		freight_value DECIMAL(10, 2)
 );
 
-IF OBJECT_ID ('olist_order_payments') IS NOT NULL
-	DROP TABLE olist_order_payments;
-	CREATE TABLE olist_order_payments (
+IF OBJECT_ID ('bronze.olist_order_payments') IS NOT NULL
+	DROP TABLE bronze.olist_order_payments;
+	CREATE TABLE bronze.olist_order_payments (
 		order_id	NVARCHAR(50),
 		payment_sequential INT,
 		payment_type NVARCHAR(50),
@@ -45,9 +45,9 @@ IF OBJECT_ID ('olist_order_payments') IS NOT NULL
 		payment_value DECIMAL(10, 2),
 );
 
-IF OBJECT_ID ('olist_order_reviews') IS NOT NULL
-	DROP TABLE olist_order_reviews;
-	CREATE TABLE olist_order_reviews (
+IF OBJECT_ID ('bronze.olist_order_reviews') IS NOT NULL
+	DROP TABLE bronze.olist_order_reviews;
+	CREATE TABLE bronze.olist_order_reviews (
 		review_id	NVARCHAR(50),
 		order_id NVARCHAR(50),
 		review_score INT,
@@ -57,9 +57,9 @@ IF OBJECT_ID ('olist_order_reviews') IS NOT NULL
 		review_answer_timestamp TIMESTAMP
 );
 
-IF OBJECT_ID ('olist_orders') IS NOT NULL
-	DROP TABLE olist_orders;
-	CREATE TABLE olist_orders (
+IF OBJECT_ID ('bronze.olist_orders') IS NOT NULL
+	DROP TABLE bronze.olist_orders;
+	CREATE TABLE bronze.olist_orders (
 		order_id	NVARCHAR(50),
 		customer_id NVARCHAR(50),
 		order_status NVARCHAR(50),
@@ -70,9 +70,9 @@ IF OBJECT_ID ('olist_orders') IS NOT NULL
 		order_estimated_delivery_date TIMESTAMP
 );
 
-IF OBJECT_ID ('olist_products') IS NOT NULL
-	DROP TABLE olist_products;
-	CREATE TABLE olist_products (
+IF OBJECT_ID ('bronze.olist_products') IS NOT NULL
+	DROP TABLE bronze.olist_products;
+	CREATE TABLE bronze.olist_products (
 		product_id	NVARCHAR(50),
 		product_category_name NVARCHAR(50),
 		product_name_lenght INT,
@@ -84,18 +84,18 @@ IF OBJECT_ID ('olist_products') IS NOT NULL
 		product_width_cm DECIMAL(10, 2)
 );
 
-IF OBJECT_ID ('olist_sellers') IS NOT NULL
-	DROP TABLE olist_sellers;
-	CREATE TABLE olist_sellers (
+IF OBJECT_ID ('bronze.olist_sellers') IS NOT NULL
+	DROP TABLE bronze.olist_sellers;
+	CREATE TABLE bronze.olist_sellers (
 		seller_id	NVARCHAR(50),
 		seller_zip_code_prefix INT,
 		seller_city NVARCHAR(50),
 		seller_state NVARCHAR(50)
 );
 
-IF OBJECT_ID ('product_category_name_translation') IS NOT NULL
-	DROP TABLE product_category_name_translation;
-	CREATE TABLE product_category_name_translation (
+IF OBJECT_ID ('bronze.product_category_name_translation') IS NOT NULL
+	DROP TABLE bronze.product_category_name_translation;
+	CREATE TABLE bronze.product_category_name_translation (
 		product_category_name	NVARCHAR(50),
 		product_category_name_english NVARCHAR(50)
 );
