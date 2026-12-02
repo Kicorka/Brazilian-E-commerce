@@ -1,3 +1,4 @@
+TRUNCATE TABLE Bronze.olist_customers;
 BULK INSERT Bronze.olist_customers
 FROM 'C:\DataSets\Br dataset\olist_customers_dataset.csv'
 WITH (
@@ -5,9 +6,9 @@ WITH (
 	FIELDTERMINATOR = ',',
 	ROWTERMINATOR = '0x0a',
 	TABLOCK
-)
-SELECT COUNT(*) FROM Bronze.olist_customers
+);
 
+TRUNCATE TABLE Bronze.olist_geolocation;
 BULK INSERT Bronze.olist_geolocation
 FROM 'C:\DataSets\Br dataset\olist_geolocation_dataset.csv'
 WITH (
@@ -15,9 +16,9 @@ WITH (
 	FIELDTERMINATOR = ',',
 	ROWTERMINATOR = '0x0a',
 	TABLOCK
-)
-SELECT COUNT(*) FROM Bronze.olist_geolocation
+);
 
+TRUNCATE TABLE Bronze.olist_order_items;
 BULK INSERT Bronze.olist_order_items
 FROM 'C:\DataSets\Br dataset\olist_order_items_dataset.csv'
 WITH (
@@ -25,10 +26,9 @@ WITH (
 	FIELDTERMINATOR = ',',
 	ROWTERMINATOR = '0x0a',
 	TABLOCK
-)
-SELECT COUNT(*) FROM Bronze.olist_order_items
+);
 
-
+TRUNCATE TABLE Bronze.olist_order_payments;
 BULK INSERT Bronze.olist_order_payments
 FROM 'C:\DataSets\Br dataset\olist_order_payments_dataset.csv'
 WITH (
@@ -36,10 +36,9 @@ WITH (
 	FIELDTERMINATOR = ',',
 	ROWTERMINATOR = '0x0a',
 	TABLOCK
-)
-SELECT COUNT(*) FROM Bronze.olist_order_payments
+);
 
-
+TRUNCATE TABLE Bronze.olist_order_reviews;
 BULK INSERT Bronze.olist_order_reviews
 FROM 'C:\DataSets\Br dataset\olist_order_reviews_dataset.csv'
 WITH (
@@ -49,10 +48,9 @@ WITH (
 	FIELDQUOTE = '"',
 	CODEPAGE = '65001',
 	TABLOCK
-)
-SELECT COUNT(*) FROM Bronze.olist_order_reviews
+);
 
-
+TRUNCATE TABLE Bronze.olist_orders;
 BULK INSERT Bronze.olist_orders
 FROM 'C:\DataSets\Br dataset\olist_orders_dataset.csv'
 WITH (
@@ -60,10 +58,9 @@ WITH (
 	FIELDTERMINATOR = ',',
 	ROWTERMINATOR = '0x0a',
 	TABLOCK
-)
-SELECT COUNT(*) FROM Bronze.olist_orders
+);
 
-
+TRUNCATE TABLE Bronze.olist_products;
 BULK INSERT Bronze.olist_products
 FROM 'C:\DataSets\Br dataset\olist_products_dataset.csv'
 WITH (
@@ -71,10 +68,9 @@ WITH (
 	FIELDTERMINATOR = ',',
 	ROWTERMINATOR = '0x0a',
 	TABLOCK
-)
-SELECT COUNT(*) FROM Bronze.olist_products
+);
 
-
+TRUNCATE TABLE Bronze.olist_sellers;
 BULK INSERT Bronze.olist_sellers
 FROM 'C:\DataSets\Br dataset\olist_sellers_dataset.csv'
 WITH (
@@ -82,10 +78,9 @@ WITH (
 	FIELDTERMINATOR = ',',
 	ROWTERMINATOR = '0x0a',
 	TABLOCK
-)
-SELECT COUNT(*) FROM Bronze.olist_sellers
+);
 
-
+TRUNCATE TABLE Bronze.product_category_name_translation;
 BULK INSERT Bronze.product_category_name_translation
 FROM 'C:\DataSets\Br dataset\product_category_name_translation.csv'
 WITH (
@@ -93,9 +88,7 @@ WITH (
 	FIELDTERMINATOR = ',',
 	ROWTERMINATOR = '0x0a',
 	TABLOCK
-)
-SELECT COUNT(*) FROM Bronze.product_category_name_translation
-
+);
 
 
 
