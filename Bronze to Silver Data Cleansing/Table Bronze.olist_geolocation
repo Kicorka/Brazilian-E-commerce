@@ -1,0 +1,82 @@
+/*
+---------------------- Table olist_geolocation cleansing to silver layer ----------------------
+*/
+
+WITH CTE_lat AS (
+  SELECT [geolocation_zip_code_prefix]
+      ,ROW_NUMBER() OVER(PARTITION BY [geolocation_zip_code_prefix] ORDER BY [geolocation_lat] ASC) AS cteColumn
+      ,[geolocation_lat]
+      ,[geolocation_lng]
+      ,[geolocation_city]
+      ,[geolocation_state]
+  FROM [BrazilianECommerce].[Bronze].[olist_geolocation]
+  WHERE [geolocation_lat] IS NOT NULL
+), 
+
+CTE_long AS (
+  SELECT [geolocation_zip_code_prefix]
+      ,[geolocation_lat]
+      ,ROW_NUMBER() OVER(PARTITION BY [geolocation_zip_code_prefix] ORDER BY [geolocation_lng] ASC) AS cteColumn
+      ,[geolocation_lng]
+      ,[geolocation_city]
+      ,[geolocation_state]
+  FROM [BrazilianECommerce].[Bronze].[olist_geolocation]
+  WHERE [geolocation_lng] IS NOT NULL
+),
+
+CTE_city AS (
+  SELECT [geolocation_zip_code_prefix]
+      ,[geolocation_lat]
+      ,[geolocation_lng]
+      ,ROW_NUMBER() OVER(PARTITION BY [geolocation_zip_code_prefix] ORDER BY [geolocation_city] ASC) AS cteColumn
+      ,[geolocation_city]
+      ,[geolocation_state]
+  FROM [BrazilianECommerce].[Bronze].[olist_geolocation]
+  WHERE [geolocation_city] IS NOT NULL
+),
+
+CTE_state AS (
+  SELECT [geolocation_zip_code_prefix]
+      ,[geolocation_lat]
+      ,[geolocation_lng]
+      ,[geolocation_city]
+      ,ROW_NUMBER() OVER(PARTITION BY [geolocation_zip_code_prefix] ORDER BY [geolocation_state] ASC) AS cteColumn
+      ,[geolocation_state]
+  FROM [BrazilianECommerce].[Bronze].[olist_geolocation]
+  WHERE [geolocation_state] IS NOT NULL
+),
+
+CTE_distinct AS (
+    SELECT DISTINCT [geolocation_zip_code_prefix]
+    FROM [BrazilianECommerce].[Bronze].[olist_geolocation]
+    WHERE [geolocation_zip_code_prefix] IS NOT NULL
+)
+
+
+    SELECT
+        A.geolocation_zip_code_prefix,
+        B.geolocation_lat,
+        C.geolocation_lng,
+        D.geolocation_city,
+        E.geolocation_state
+    FROM CTE_distinct AS A
+    LEFT JOIN CTE_lat AS B
+        ON A.geolocation_zip_code_prefix = B.geolocation_zip_code_prefix
+    LEFT JOIN CTE_long AS C
+        ON A.geolocation_zip_code_prefix = C.geolocation_zip_code_prefix
+    LEFT JOIN CTE_city AS D
+        ON A.geolocation_zip_code_prefix = D.geolocation_zip_code_prefix
+    LEFT JOIN CTE_state AS E
+        ON A.geolocation_zip_code_prefix = E.geolocation_zip_code_prefix
+    WHERE B.cteColumn = 1 AND 
+          C.cteColumn = 1 AND 
+          D.cteColumn = 1 AND
+          E.cteColumn = 1 
+
+---------------------- Table olist_geolocation cleansing to silver layer ----------------------
+
+
+
+
+
+
