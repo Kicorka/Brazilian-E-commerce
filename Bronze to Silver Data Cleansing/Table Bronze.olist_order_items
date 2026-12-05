@@ -1,0 +1,9 @@
+SELECT TOP (1000) [order_id]
+      ,[order_item_id]
+      ,[product_id]
+      ,[seller_id]
+      ,CAST([shipping_limit_date] AS DATETIME2(0))
+      ,[price]
+      ,[freight_value]
+FROM [BrazilianECommerce].[Bronze].[olist_order_items]
+
