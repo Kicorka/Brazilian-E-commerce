@@ -1,8 +1,8 @@
-SELECT REPLACE(TRIM([review_id], '"', '')
-      ,REPLACE(TRIM([order_id], '"', '')
+SELECT REPLACE(TRIM([review_id]), '"', '')
+      ,REPLACE(TRIM([order_id]), '"', '')
       ,[review_score]
-      ,REPLACE(TRIM([review_comment_title], '"', '')
-      ,REPLACE(TRIM([review_comment_message], '"', '')
+      ,REPLACE(TRIM([review_comment_title]), '"', '')
+      ,REPLACE(TRIM([review_comment_message]), '"', '')
       ,CAST([review_creation_date] AS DATE)
       ,[review_answer_timestamp]
   FROM [BrazilianECommerce].[Bronze].[olist_order_reviews]
