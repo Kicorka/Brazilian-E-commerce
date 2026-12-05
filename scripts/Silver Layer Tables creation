@@ -10,7 +10,8 @@ CREATE TABLE silver.olist_customers (
 	customer_unique_id NVARCHAR(50),
 	customer_zip_code_prefix NVARCHAR(50),
 	customer_city NVARCHAR(50),
-	customer_state NVARCHAR(50)
+	customer_state NVARCHAR(50),
+	dwh_creation_time DATETIME2 
 );
 
 IF OBJECT_ID ('silver.olist_geolocation') IS NOT NULL
@@ -20,7 +21,8 @@ CREATE TABLE silver.olist_geolocation (
 	geolocation_lat NVARCHAR(50),
 	geolocation_lng NVARCHAR(50),
 	geolocation_city NVARCHAR(50),
-	geolocation_state NVARCHAR(50)
+	geolocation_state NVARCHAR(50),
+	dwh_creation_time DATETIME2 
 );
 
 IF OBJECT_ID ('silver.olist_order_items') IS NOT NULL
@@ -32,7 +34,8 @@ IF OBJECT_ID ('silver.olist_order_items') IS NOT NULL
 		seller_id NVARCHAR(50),
 		shipping_limit_date DATETIME2,
 		price DECIMAL(10, 2),
-		freight_value DECIMAL(10, 2)
+		freight_value DECIMAL(10, 2),
+		dwh_creation_time DATETIME2 
 );
 
 IF OBJECT_ID ('silver.olist_order_payments') IS NOT NULL
@@ -43,6 +46,7 @@ IF OBJECT_ID ('silver.olist_order_payments') IS NOT NULL
 		payment_type NVARCHAR(50),
 		payment_installments INT,
 		payment_value DECIMAL(10, 2),
+		dwh_creation_time DATETIME2 
 );
 
 IF OBJECT_ID ('silver.olist_order_reviews') IS NOT NULL
@@ -54,7 +58,8 @@ IF OBJECT_ID ('silver.olist_order_reviews') IS NOT NULL
 		review_comment_title NVARCHAR(MAX),
 		review_comment_message NVARCHAR(MAX),
 		review_creation_date DATETIME2,
-		review_answer_timestamp DATETIME2
+		review_answer_timestamp DATETIME2,
+		dwh_creation_time DATETIME2 
 );
 
 IF OBJECT_ID ('silver.olist_orders') IS NOT NULL
@@ -67,7 +72,8 @@ IF OBJECT_ID ('silver.olist_orders') IS NOT NULL
 		order_approved_at DATETIME2,
 		order_delivered_carrier_date DATETIME2,
 		order_delivered_customer_date DATETIME2,
-		order_estimated_delivery_date DATETIME2
+		order_estimated_delivery_date DATETIME2,
+		dwh_creation_time DATETIME2 
 );
 
 IF OBJECT_ID ('silver.olist_products') IS NOT NULL
@@ -81,7 +87,8 @@ IF OBJECT_ID ('silver.olist_products') IS NOT NULL
 		product_weight_g DECIMAL(10, 2),
 		product_length_cm DECIMAL(10, 2),
 		product_height_cm DECIMAL(10, 2),
-		product_width_cm DECIMAL(10, 2)
+		product_width_cm DECIMAL(10, 2),
+		dwh_creation_time DATETIME2 
 );
 
 IF OBJECT_ID ('silver.olist_sellers') IS NOT NULL
@@ -90,12 +97,14 @@ IF OBJECT_ID ('silver.olist_sellers') IS NOT NULL
 		seller_id	NVARCHAR(50),
 		seller_zip_code_prefix NVARCHAR(50),
 		seller_city NVARCHAR(50),
-		seller_state NVARCHAR(50)
+		seller_state NVARCHAR(50),
+		dwh_creation_time DATETIME2 
 );
 
 IF OBJECT_ID ('silver.product_category_name_translation') IS NOT NULL
 	DROP TABLE silver.product_category_name_translation;
 	CREATE TABLE silver.product_category_name_translation (
 		product_category_name	NVARCHAR(50),
-		product_category_name_english NVARCHAR(50)
+		product_category_name_english NVARCHAR(50),
+		dwh_creation_time DATETIME2 
 );
