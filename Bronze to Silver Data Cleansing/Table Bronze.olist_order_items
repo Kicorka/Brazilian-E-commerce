@@ -1,7 +1,7 @@
-SELECT REPLACE(TRIM([order_id], '"', '')
-      ,REPLACE(TRIM([order_item_id], '"', '')
-      ,REPLACE(TRIM([product_id], '"', '')
-      ,REPLACE(TRIM([seller_id], '"', '')
+SELECT REPLACE(TRIM([order_id]), '"', '')
+      ,REPLACE(TRIM([order_item_id]), '"', '')
+      ,REPLACE(TRIM([product_id]), '"', '')
+      ,REPLACE(TRIM([seller_id]), '"', '')
       ,CAST([shipping_limit_date] AS DATETIME2(0))
       ,[price]
       ,[freight_value]
