@@ -1,0 +1,18 @@
+WITH CTE_city AS (
+	SELECT 
+		[customer_zip_code_prefix] AS PrefixCTE,
+		LOWER([customer_city]) COLLATE Latin1_General_CI_AI AS City,
+		ROW_NUMBER() OVER(PARTITION BY [customer_zip_code_prefix] ORDER BY COUNT(*) DESC, LEN([customer_city]) ASC) AS NUMBER
+	FROM [BrazilianECommerce].[Bronze].[olist_customers]
+	GROUP BY [customer_zip_code_prefix], [customer_city]
+)
+
+SELECT 
+      REPLACE(TRIM(A.[customer_id]), '"', '')
+      ,REPLACE(TRIM(A.[customer_unique_id]), '"', '')
+      ,REPLACE(TRIM(A.[customer_zip_code_prefix]), '"', '')
+      ,B.City
+      ,A.[customer_state]
+FROM [BrazilianECommerce].[Bronze].[olist_customers] AS A
+LEFT JOIN CTE_city AS B
+	ON A.customer_zip_code_prefix = B.PrefixCTE AND B.NUMBER = 1
