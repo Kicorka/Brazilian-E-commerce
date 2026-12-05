@@ -1,0 +1,9 @@
+SELECT REPLACE(TRIM([order_id]), '"', '')
+      ,REPLACE(TRIM([customer_id]), '"', '')
+      ,[order_status]
+      ,CAST([order_purchase_timestamp] AS DATETIME2(0))
+      ,CAST([order_approved_at] AS DATETIME2(0))
+      ,CAST([order_delivered_carrier_date] AS DATETIME2(0))
+      ,CAST([order_delivered_customer_date] AS DATETIME2(0))
+      ,CAST([order_estimated_delivery_date] AS DATE)
+  FROM [BrazilianECommerce].[Bronze].[olist_orders]
