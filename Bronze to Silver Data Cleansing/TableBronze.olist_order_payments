@@ -1,4 +1,4 @@
-SELECT REPLACE(TRIM([order_id], '"', '')
+SELECT REPLACE(TRIM([order_id]), '"', '')
       ,[payment_sequential]
       ,[payment_type]
       ,[payment_installments]
