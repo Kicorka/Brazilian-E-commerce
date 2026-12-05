@@ -1,0 +1,8 @@
+SELECT TOP (1000) [review_id]
+      ,[order_id]
+      ,[review_score]
+      ,[review_comment_title]
+      ,[review_comment_message]
+      ,CAST([review_creation_date] AS DATE)
+      ,[review_answer_timestamp]
+  FROM [BrazilianECommerce].[Bronze].[olist_order_reviews]
