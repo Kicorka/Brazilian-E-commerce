@@ -1,0 +1,10 @@
+CREATE VIEW gold.dim_customers AS 
+
+	SELECT 
+		ROW_NUMBER() OVER(ORDER BY A.customer_unique_id) AS 'Customer distinct key',
+		A.customer_id,
+		A.customer_unique_id,
+		A.customer_zip_code_prefix,
+		A.customer_city,
+		A.customer_state
+	FROM [Silver].[olist_customers] AS A
