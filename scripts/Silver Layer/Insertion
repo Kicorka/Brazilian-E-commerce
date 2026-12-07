@@ -134,7 +134,7 @@ BEGIN
 					dwh_creation_time 
 		)
 		SELECT DISTINCT
-			A.[geolocation_zip_code_prefix],
+			REPLACE(TRIM(A.[geolocation_zip_code_prefix]), '"', ''),
 			B.geolocation_lat,
 			C.geolocation_lng,
 			D.City,
