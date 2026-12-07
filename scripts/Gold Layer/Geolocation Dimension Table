@@ -1,0 +1,10 @@
+CREATE VIEW gold.dim_geolocation AS 
+
+SELECT ROW_NUMBER() OVER(ORDER BY [geolocation_zip_code_prefix]) AS 'Customer distinct key'
+      ,[geolocation_zip_code_prefix]
+      ,[geolocation_lat]
+      ,[geolocation_lng]
+      ,[geolocation_city]
+      ,[geolocation_state]
+      ,[dwh_creation_time]
+  FROM [BrazilianECommerce].[Silver].[olist_geolocation]
