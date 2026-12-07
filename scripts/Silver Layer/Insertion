@@ -4,9 +4,28 @@ BEGIN
 	DECLARE @start_table_time DATETIME, @start_query_time DATETIME
 
 	BEGIN TRY
-		SET @start_query_time = GETDATE()
+	SET @start_query_time = GETDATE()
 
-		PRINT '------------------------------------------------------------'
+		SET @start_table_time = GETDATE()
+		TRUNCATE TABLE [Silver].[olist_order_reviews];
+			PRINT '>>INSERTING DATA INTO SILVER TABLE';
+		INSERT INTO [Silver].[olist_order_payments](
+					[order_id],
+					[payment_sequential],
+					[payment_type],
+					[payment_installments],
+					[payment_value],
+					[dwh_creation_time]
+		)
+		SELECT REPLACE(TRIM([order_id]), '"', '')
+			,[payment_sequential]
+			,[payment_type]
+			,[payment_installments]
+			,[payment_value]
+			,GETDATE()
+		FROM [BrazilianECommerce].[Bronze].[olist_order_payments]
+PRINT 'Table insertion time: ' + CAST(DATEDIFF(second, @start_table_time, GETDATE()) AS NVARCHAR(50))
+PRINT '------------------------------------------------------------'
 		SET @start_table_time = GETDATE()
 		TRUNCATE TABLE [Silver].[olist_products];
 			PRINT '>>INSERTING DATA INTO SILVER TABLE';
@@ -33,8 +52,8 @@ BEGIN
 			  ,[product_width_cm],
 			  GETDATE()
 		  FROM [BrazilianECommerce].[Bronze].[olist_products]
-		  PRINT 'Table insertion time: ' + CAST(DATEDIFF(second, @start_table_time, GETDATE()) AS NVARCHAR(50))
-		PRINT '------------------------------------------------------------'
+PRINT 'Table insertion time: ' + CAST(DATEDIFF(second, @start_table_time, GETDATE()) AS NVARCHAR(50))
+PRINT '------------------------------------------------------------'
 		SET @start_table_time = GETDATE()
 		TRUNCATE TABLE [Silver].[olist_orders];
 			PRINT '>>INSERTING DATA INTO SILVER TABLE';
@@ -59,8 +78,8 @@ BEGIN
 			  ,CAST([order_estimated_delivery_date] AS DATE),
 			  GETDATE()
 		  FROM [BrazilianECommerce].[Bronze].[olist_orders]
-		  PRINT 'Table insertion time: ' + CAST(DATEDIFF(second, @start_table_time, GETDATE()) AS NVARCHAR(50))
-		PRINT '------------------------------------------------------------'
+PRINT 'Table insertion time: ' + CAST(DATEDIFF(second, @start_table_time, GETDATE()) AS NVARCHAR(50))
+PRINT '------------------------------------------------------------'
 		SET @start_table_time = GETDATE()
 		TRUNCATE TABLE [Silver].[olist_order_items];
 			PRINT '>>INSERTING DATA INTO SILVER TABLE';
@@ -83,8 +102,8 @@ BEGIN
 			  ,[freight_value],
 			  GETDATE()
 		FROM [BrazilianECommerce].[Bronze].[olist_order_items]
-		PRINT 'Table insertion time: ' + CAST(DATEDIFF(second, @start_table_time, GETDATE()) AS NVARCHAR(50))
-		PRINT '------------------------------------------------------------'
+PRINT 'Table insertion time: ' + CAST(DATEDIFF(second, @start_table_time, GETDATE()) AS NVARCHAR(50))
+PRINT '------------------------------------------------------------'
 		SET @start_table_time = GETDATE()
 		TRUNCATE TABLE [Silver].olist_geolocation;
 			PRINT '>>INSERTING DATA INTO SILVER TABLE';
@@ -149,8 +168,8 @@ BEGIN
 			ON A.geolocation_zip_code_prefix = D.geolocation_zip_code_prefix AND D.NUMBER = 1 
 		LEFT JOIN CTE_state AS E
 			ON A.geolocation_zip_code_prefix = E.geolocation_zip_code_prefix AND E.NUMBER = 1 
-		PRINT 'Table insertion time: ' + CAST(DATEDIFF(second, @start_table_time, GETDATE()) AS NVARCHAR(50))
-		PRINT '------------------------------------------------------------'
+PRINT 'Table insertion time: ' + CAST(DATEDIFF(second, @start_table_time, GETDATE()) AS NVARCHAR(50))
+PRINT '------------------------------------------------------------'
 		SET @start_table_time = GETDATE()
 		TRUNCATE TABLE [Silver].[olist_customers];
 			PRINT '>>INSERTING DATA INTO SILVER TABLE';
@@ -183,8 +202,8 @@ BEGIN
 		FROM [BrazilianECommerce].[Bronze].[olist_customers] AS A
 		LEFT JOIN CTE_city AS B
 			ON REPLACE(TRIM(A.customer_zip_code_prefix), '"', '') = REPLACE(TRIM(B.PrefixCTE), '"', '') AND B.NUMBER = 1
-		PRINT 'Table insertion time: ' + CAST(DATEDIFF(second, @start_table_time, GETDATE()) AS NVARCHAR(50))
-		PRINT '------------------------------------------------------------'
+PRINT 'Table insertion time: ' + CAST(DATEDIFF(second, @start_table_time, GETDATE()) AS NVARCHAR(50))
+PRINT '------------------------------------------------------------'
 		SET @start_table_time = GETDATE()
 		TRUNCATE TABLE [Silver].[olist_order_reviews];
 			PRINT '>>INSERTING DATA INTO SILVER TABLE';
@@ -207,8 +226,8 @@ BEGIN
 			  ,[review_answer_timestamp],
 			  GETDATE()
 		FROM [BrazilianECommerce].[Bronze].[olist_order_reviews]
-		PRINT 'Table insertion time: ' + CAST(DATEDIFF(second, @start_table_time, GETDATE()) AS NVARCHAR(50))
-		PRINT '------------------------------------------------------------'
+PRINT 'Table insertion time: ' + CAST(DATEDIFF(second, @start_table_time, GETDATE()) AS NVARCHAR(50))
+PRINT '------------------------------------------------------------'
 		SET @start_table_time = GETDATE()
 		TRUNCATE TABLE [Silver].[product_category_name_translation];
 			PRINT '>>INSERTING DATA INTO SILVER TABLE';
@@ -221,12 +240,12 @@ BEGIN
 			  ,[product_category_name_english],
 			  GETDATE()
 		FROM [BrazilianECommerce].[Bronze].[product_category_name_translation]
-		PRINT 'Table insertion time: ' + CAST(DATEDIFF(second, @start_table_time, GETDATE()) AS NVARCHAR(50))
-		PRINT '------------------------------------------------------------'
-		PRINT ''
-		PRINT ''
-		PRINT ''
-		PRINT 'PROCEDURE TOTAL TIME: ' + CAST(DATEDIFF(second, @start_query_time, GETDATE()) AS NVARCHAR(50))
+PRINT 'Table insertion time: ' + CAST(DATEDIFF(second, @start_table_time, GETDATE()) AS NVARCHAR(50))
+PRINT '------------------------------------------------------------'
+PRINT ''
+PRINT ''
+PRINT ''
+PRINT 'PROCEDURE TOTAL TIME: ' + CAST(DATEDIFF(second, @start_query_time, GETDATE()) AS NVARCHAR(50))
 	END TRY
 	
 	BEGIN CATCH
