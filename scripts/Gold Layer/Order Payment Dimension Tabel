@@ -1,0 +1,11 @@
+CREATE VIEW gold.dim_order_payment AS 
+
+SELECT 
+      ROW_NUMBER() OVER(ORDER BY [order_id]) AS 'Order Payment distinct key'
+      ,[order_id]
+      ,[payment_sequential]
+      ,[payment_type]
+      ,[payment_installments]
+      ,[payment_value]
+      ,[dwh_creation_time]
+  FROM [BrazilianECommerce].[Silver].[olist_order_payments]
