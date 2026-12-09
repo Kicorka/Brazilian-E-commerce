@@ -243,7 +243,7 @@ PRINT '------------------------------------------------------------'
 PRINT 'Table insertion time: ' + CAST(DATEDIFF(second, @start_table_time, GETDATE()) AS NVARCHAR(50))
 PRINT '------------------------------------------------------------'
   SET @start_table_time = GETDATE()
-		TRUNCATE TABLE [Silver].[product_category_name_translation];
+		TRUNCATE TABLE [Silver].[olist_sellers];
 			PRINT '>>INSERTING DATA INTO SILVER TABLE';
 		INSERT INTO [Silver].[olist_sellers](
 					[seller_id]
