@@ -1,0 +1,18 @@
+SELECT TOP (1000) [order_id]
+      ,[order_item_id]
+      ,C.[Product distinct key]
+      ,B.[Seller distinct key]
+      ,[shipping_limit_date]
+      ,[price]
+      ,[freight_value]
+      ,A.[dwh_creation_time]
+  FROM [BrazilianECommerce].[Silver].[olist_order_items] AS A
+  LEFT JOIN [Gold].[dim_sellers] AS B
+  ON CAST(A.seller_id AS NVARCHAR(50)) = CAST(B.seller_id AS NVARCHAR(50))
+  LEFT JOIN [Gold].dim_product AS C
+  ON A.product_id = C.[product_id]
+  
+  
+  
+  
+  SELECT * FROM [Gold].dim_product
