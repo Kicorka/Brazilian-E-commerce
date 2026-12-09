@@ -1,0 +1,7 @@
+CREATE VIEW gold.dim_category AS 
+
+SELECT ROW_NUMBER() OVER(ORDER BY [product_category_name]) AS 'Seller distinct key'
+      ,[product_category_name]
+      ,[product_category_name_english]
+      ,[dwh_creation_time]
+  FROM [BrazilianECommerce].[Silver].[product_category_name_translation]
