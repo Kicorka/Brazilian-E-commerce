@@ -242,6 +242,24 @@ PRINT '------------------------------------------------------------'
 		FROM [BrazilianECommerce].[Bronze].[product_category_name_translation]
 PRINT 'Table insertion time: ' + CAST(DATEDIFF(second, @start_table_time, GETDATE()) AS NVARCHAR(50))
 PRINT '------------------------------------------------------------'
+  SET @start_table_time = GETDATE()
+		TRUNCATE TABLE [Silver].[product_category_name_translation];
+			PRINT '>>INSERTING DATA INTO SILVER TABLE';
+		INSERT INTO [Silver].[olist_sellers](
+					[seller_id]
+      ,[seller_zip_code_prefix]
+      ,[seller_city]
+      ,[seller_state],
+					dwh_creation_time 
+		)
+		SELECT REPLACE(TRIM([seller_id]), '"', '')
+			  ,REPLACE(TRIM([seller_zip_code_prefix]), '"', ''),
+			  REPLACE(TRIM([seller_city]), '"', ''),
+			  REPLACE(TRIM([seller_state]), '"', ''),
+			  GETDATE()
+		FROM [BrazilianECommerce].Bronze.[olist_sellers]
+PRINT 'Table insertion time: ' + CAST(DATEDIFF(second, @start_table_time, GETDATE()) AS NVARCHAR(50))
+PRINT '------------------------------------------------------------'
 PRINT ''
 PRINT ''
 PRINT ''
