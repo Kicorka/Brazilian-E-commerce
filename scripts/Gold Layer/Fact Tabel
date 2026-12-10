@@ -5,7 +5,6 @@ SELECT
       ,B.[Seller distinct key]
       ,[price]
       ,[freight_value]
-      ,
       ,[shipping_limit_date]
       ,A.[dwh_creation_time]
   FROM [BrazilianECommerce].[Silver].[olist_order_items] AS A
