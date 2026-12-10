@@ -1,16 +1,19 @@
-SELECT  
+SELECT 
        D.[Order distinct key] AS 'Order key'
-      ,[order_item_id] AS 'Product id'
+      ,E.[Customer distinct key]
       ,C.[Product distinct key] 
       ,B.[Seller distinct key]
+      ,[shipping_limit_date]
+      ,D.[order_purchase_timestamp]
+      ,A.[dwh_creation_time]
       ,[price]
       ,[freight_value]
-      ,[shipping_limit_date]
-      ,A.[dwh_creation_time]
-  FROM [BrazilianECommerce].[Silver].[olist_order_items] AS A
-  LEFT JOIN [Gold].[dim_sellers] AS B
-    ON CAST(A.seller_id AS NVARCHAR(50)) = CAST(B.seller_id AS NVARCHAR(50))
-  LEFT JOIN [Gold].[dim_product] AS C
-    ON A.product_id = C.[product_id]
-  LEFT JOIN [Gold].[dim_order] AS D
-    ON CAST(A.order_id AS NVARCHAR(50)) = CAST(D.order_id AS NVARCHAR(50))
+FROM [BrazilianECommerce].[Silver].[olist_order_items] AS A
+    LEFT JOIN [Gold].[dim_sellers] AS B
+        ON CAST(A.seller_id AS NVARCHAR(50)) = CAST(B.seller_id AS NVARCHAR(50))
+    LEFT JOIN [Gold].[dim_product] AS C
+        ON A.product_id = C.[product_id]
+    LEFT JOIN [Gold].[dim_order] AS D
+        ON CAST(A.order_id AS NVARCHAR(50)) = CAST(D.order_id AS NVARCHAR(50))
+    LEFT JOIN [Gold].[dim_customers] AS E
+        ON E.[customer_id] = D.[customer_id]
